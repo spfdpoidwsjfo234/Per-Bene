@@ -1,15 +1,6 @@
-/* demo/src/style.css */
-/* Si usas Tailwind, este archivo puede ser pequeño o vacío. Añade tokens locales según sea necesario. */
-/* CSS personalizado solo para estilos de enfoque de enlace de salto (Tailwind no cubre esto bien) */
-/* 
-Razones de accesibilidad: 
-Estas clases CSS personalizadas soportan el enlace "Saltar al contenido principal", una característica de accesibilidad esencial. 
-- `.sr-only` oculta visualmente el enlace para que permanezca disponible para lectores de pantalla, ayudando a usuarios de teclado y tecnología asistiva a evitar navegación repetitiva.
-- `.focus\:not-sr-only:focus` hace el enlace visible cuando está enfocado (usualmente con la tecla Tab), permitiendo a usuarios de teclado activarlo fácilmente.
+/* 1950s Typewriter-themed Portfolio Styles */
 
-Las clases de utilidad de Tailwind no cubren completamente este patrón, por lo que usamos CSS personalizado para asegurar accesibilidad fuerte para todos los usuarios.
-*/
-
+/* Accessibility: Screen reader only content */
 .sr-only {
 	position: absolute;
 	width: 1px;
@@ -30,4 +21,411 @@ Las clases de utilidad de Tailwind no cubren completamente este patrón, por lo 
 	overflow: visible;
 	clip: auto;
 	white-space: normal;
+}
+
+/* Custom font families - Typewriter style */
+.font-typewriter {
+	font-family: 'Special Elite', monospace;
+	letter-spacing: 0.05em;
+}
+
+body {
+	font-family: 'Courier Prime', monospace;
+	line-height: 1.7;
+}
+
+/* Typewriter paper texture effect */
+.paper-texture {
+	background-image: 
+		repeating-linear-gradient(
+			0deg,
+			transparent,
+			transparent 28px,
+			rgba(0,0,0,.03) 28px,
+			rgba(0,0,0,.03) 29px
+		);
+	opacity: 0.6;
+}
+
+/* Paper holes on left margin (like old continuous paper) */
+.paper-holes {
+	background: 
+		radial-gradient(circle at center, transparent 40%, #f5f5f0 45%),
+		repeating-linear-gradient(
+			to bottom,
+			#e8e8e0 0px,
+			#e8e8e0 30px,
+			#f5f5f0 30px,
+			#f5f5f0 60px
+		);
+	background-size: 100% 15px, 100% 60px;
+	background-position: center, center;
+}
+
+/* Letter container - typewriter paper look */
+.letter-container {
+	background: linear-gradient(to bottom, #f8f8f5 0%, #f0f0ea 100%);
+	border-left: 4px solid #c0c0b8;
+	border-right: 1px solid #d0d0c8;
+	box-shadow: 
+		-2px 0 8px rgba(0, 0, 0, 0.1),
+		0 20px 60px rgba(0, 0, 0, 0.25),
+		inset 0 0 60px rgba(0, 0, 0, 0.02);
+}
+
+/* Typewriter ribbon decoration animation */
+.typewriter-ribbon {
+	animation: ribbon-spin 20s linear infinite;
+}
+
+@keyframes ribbon-spin {
+	0% { transform: rotate(0deg); }
+	100% { transform: rotate(360deg); }
+}
+
+/* Spotify Card Styles */
+.spotify-card {
+	transition: all 0.3s ease;
+	position: relative;
+}
+
+.spotify-card:hover {
+	transform: translateX(4px);
+	box-shadow: -4px 4px 0 #374151;
+}
+
+.spotify-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 4px;
+	height: 100%;
+	background: linear-gradient(to bottom, #dc2626 0%, #991b1b 100%);
+}
+
+/* Welcome Modal Styles */
+#welcome-modal {
+	animation: modal-fade-in 0.4s ease-out;
+}
+
+.modal-backdrop {
+	animation: backdrop-fade-in 0.4s ease-out;
+}
+
+.modal-content {
+	animation: modal-slide-up 0.5s ease-out;
+}
+
+.modal-closing .modal-backdrop {
+	animation: backdrop-fade-out 0.3s ease-out forwards;
+}
+
+.modal-closing .modal-content {
+	animation: modal-slide-down 0.3s ease-out forwards;
+}
+
+@keyframes modal-fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes backdrop-fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes backdrop-fade-out {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes modal-slide-up {
+	from {
+		transform: translateY(30px);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+@keyframes modal-slide-down {
+	from {
+		transform: translateY(0);
+		opacity: 1;
+	}
+	to {
+		transform: translateY(30px);
+		opacity: 0;
+	}
+}
+
+/* Typewriter content typography */
+#letter-content {
+	font-size: 1rem;
+	color: #1f2937;
+	letter-spacing: 0.02em;
+}
+
+#letter-content h1 {
+	font-size: 2rem;
+	font-weight: 700;
+	color: #1f2937;
+	margin-bottom: 1.5rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	font-family: 'Special Elite', monospace;
+	border-bottom: 3px double #374151;
+	padding-bottom: 0.5rem;
+}
+
+#letter-content h2 {
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: #374151;
+	margin-top: 2rem;
+	margin-bottom: 1rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	font-family: 'Special Elite', monospace;
+}
+
+#letter-content h3 {
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+#letter-content p {
+	margin-bottom: 1.5rem;
+	text-align: left;
+}
+
+#letter-content .signature {
+	font-family: 'Special Elite', monospace;
+	font-size: 1.2rem;
+	color: #1f2937;
+	margin-top: 2rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+/* Typewriter text effect */
+.typewriter-text {
+	position: relative;
+}
+
+/* Type-in animation for content */
+#letter-content > * {
+	animation: type-in 0.5s ease-out;
+}
+
+@keyframes type-in {
+	from {
+		opacity: 0;
+		transform: translateX(-5px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+/* Date stamp style - typewriter format */
+.date-stamp {
+	font-size: 0.85rem;
+	color: #4b5563;
+	text-align: right;
+	margin-bottom: 2rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	font-family: 'Special Elite', monospace;
+}
+
+.date-stamp::before {
+	content: "// ";
+	color: #dc2626;
+}
+
+/* Typewriter drop cap effect */
+.drop-cap::first-letter {
+	float: left;
+	font-size: 3.5rem;
+	line-height: 1;
+	margin: 0 0.1em 0 0;
+	color: #1f2937;
+	font-weight: 700;
+	font-family: 'Special Elite', monospace;
+}
+
+/* Smooth transitions */
+a {
+	transition: all 0.2s ease;
+}
+
+/* Typewriter button style */
+.vintage-button {
+	display: inline-block;
+	padding: 0.75rem 2rem;
+	border: 3px solid #1f2937;
+	color: #1f2937;
+	text-decoration: none;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	transition: all 0.2s ease;
+	background: #f5f5f0;
+	position: relative;
+	overflow: hidden;
+	text-transform: uppercase;
+	font-family: 'Special Elite', monospace;
+	font-size: 0.85rem;
+	box-shadow: 3px 3px 0 #374151;
+}
+
+.vintage-button:hover {
+	background: #1f2937;
+	color: #f5f5f0;
+	transform: translate(1px, 1px);
+	box-shadow: 2px 2px 0 #374151;
+}
+
+.vintage-button:active {
+	transform: translate(3px, 3px);
+	box-shadow: none;
+}
+
+/* Responsive typography */
+#letter-content h1 {
+	font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+#letter-content h2 {
+	font-size: clamp(1.5rem, 3.5vw, 2rem);
+}
+
+#letter-content h3 {
+	font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+}
+
+#letter-content p {
+	font-size: clamp(1rem, 1.5vw, 1.1rem);
+}
+
+.signature {
+	font-size: clamp(2rem, 3vw, 2.5rem) !important;
+}
+
+.date-stamp {
+	font-size: clamp(0.8rem, 1.2vw, 0.9rem) !important;
+}
+
+/* Responsive button adjustments */
+.vintage-button {
+	padding: clamp(0.5rem, 2vw, 0.75rem) clamp(1.25rem, 3vw, 2rem);
+	font-size: clamp(0.875rem, 1.5vw, 1rem);
+	min-width: 200px;
+}
+
+/* Responsive drop cap */
+.drop-cap::first-letter {
+	font-size: clamp(3rem, 6vw, 4rem);
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 640px) {
+	.letter-container {
+		border-radius: 0;
+		min-height: 100vh;
+		border-left-width: 2px;
+	}
+	
+	#letter-content p {
+		text-align: left;
+	}
+	
+	.paper-texture {
+		opacity: 0.4;
+	}
+	
+	.paper-holes {
+		width: 1.5rem;
+	}
+	
+	/* Stack contact info vertically on mobile */
+	.space-y-4 > div {
+		margin-bottom: 1rem;
+	}
+	
+	.vintage-button {
+		width: 100%;
+		text-align: center;
+	}
+	
+	/* Modal responsive adjustments */
+	.modal-content {
+		border-width: 2px;
+		max-height: 90vh;
+		overflow-y: auto;
+	}
+	
+	#welcome-modal h2 {
+		font-size: 1.25rem;
+	}
+	
+	#welcome-modal p {
+		font-size: 0.813rem;
+	}
+}
+
+/* Tablet adjustments */
+@media (min-width: 641px) and (max-width: 1024px) {
+	.letter-container {
+		margin: 1rem;
+	}
+}
+
+/* Ensure touch targets are adequate on mobile */
+@media (max-width: 768px) {
+	nav a {
+		padding: 0.5rem;
+		display: inline-block;
+		min-height: 44px;
+		line-height: 1.5;
+	}
+	
+	.vintage-button {
+		min-height: 44px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+}
+
+/* Landscape mobile adjustments */
+@media (max-width: 896px) and (orientation: landscape) {
+	#letter-content {
+		min-height: auto;
+		padding-top: 2rem;
+		padding-bottom: 2rem;
+	}
+	
+	main {
+		padding-top: 2rem;
+		padding-bottom: 2rem;
+	}
 }

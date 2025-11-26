@@ -16,3 +16,33 @@ document.addEventListener('click', (e) => {
 		target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 	}
 });
+
+// Welcome modal functionality
+document.addEventListener('DOMContentLoaded', () => {
+	const modal = document.getElementById('welcome-modal');
+	const closeButton = document.getElementById('close-modal');
+	
+	if (modal && closeButton) {
+		// Close modal on button click
+		closeButton.addEventListener('click', () => {
+			modal.classList.add('modal-closing');
+			setTimeout(() => {
+				modal.style.display = 'none';
+			}, 300);
+		});
+		
+		// Close modal on escape key
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && modal.style.display !== 'none') {
+				closeButton.click();
+			}
+		});
+		
+		// Close modal on backdrop click
+		modal.addEventListener('click', (e) => {
+			if (e.target === modal || e.target.classList.contains('modal-backdrop')) {
+				closeButton.click();
+			}
+		});
+	}
+});

@@ -17,7 +17,7 @@ export class SimpleRouter {
   }
 
   async renderView(route) {
-    const app = document.getElementById("app");
+    const app = document.getElementById("letter-content");
     app.textContent = "";
 
     await ensureTemplateAvailable(route.templateId, route.templateUrl);
